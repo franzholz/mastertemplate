@@ -1,0 +1,32 @@
+##
+## @package TYPO3
+## @subpackage mastertemplate
+##
+
+# 1. Global default path for the mastertemplate
+
+  # cat=mastertemplate; type=integer; label=Page Id of footer: The page id where the footer conntent is.
+mastertemplate.footerPid = 10
+
+  # cat=mastertemplate; type=integer; label=Main Entry Level: The entry level of the main menu.
+mastertemplate.mainmenuEntryLevel = 0
+
+  # cat=mastertemplate; type=integer; label=Sub Entry Level: The entry level of the sub menu.
+mastertemplate.submenuEntryLevel = 1
+
+  # cat=mastertemplate; type=integer; label=Bread Crumb Start: starting value of the bread crumb menu.
+mastertemplate.breadcrumbStart = 1
+
+  # cat=mastertemplate; type=integer; label=Bread Crumb End: ending value of the bread crumb menu.
+mastertemplate.breadcrumbEnd = -1
+
+  # cat=mastertemplate; type=string; label=Path to files: The path to the folder where the HTML template files are situated.
+mastertemplate.path = EXT:mastertemplate
+
+PAGE_TARGET = _top
+
+# 2. Relative imports for additional constants files
+@import 'Adaptions/TtContent/constants.typoscript'
+@import 'Columns/2_3/constants.typoscript'
+
+

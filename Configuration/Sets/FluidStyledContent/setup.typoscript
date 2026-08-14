@@ -1,0 +1,16 @@
+# Innerhalb von Adaptions/FluidStyledContent/setup.typoscript
+lib.contentElement {
+    templateRootPaths.10 = {$mastertemplate.path}/Resources/Private/Templates/FluidStyledContent/
+    partialRootPaths.10  = {$mastertemplate.path}/Resources/Private/Partials/FluidStyledContent/
+    layoutRootPaths.10   = {$mastertemplate.path}/Resources/Private/Layouts/FluidStyledContent/
+}
+
+styles.content {
+  getLeft < .get
+  getLeft.select.where = colPos = 1
+
+  getRight < .get
+  getRight.select.where = colPos = 2
+
+}
+

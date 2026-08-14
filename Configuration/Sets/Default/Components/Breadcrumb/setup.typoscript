@@ -1,0 +1,35 @@
+##
+## @package TYPO3
+## @subpackage mastertemplate
+##
+
+
+# Define the structure for the breadcrumb navigation trail
+temp.breadcrumb = COA
+temp.breadcrumb {
+    # 10. Render the prefix label with multi-language fallback support
+    10 = TEXT
+    10 {
+        value = Sie sind hier:&nbsp;
+        stdWrap.override = Your Position:&nbsp;
+        stdWrap.override.if {
+            value = en
+            equals.data = site:language:twoLetterIsoCode
+        }
+    }
+
+    # 20. Render the rootline menu based on dynamic range constants
+    20 = HMENU
+    20 {
+        special = rootline
+        special.range = {$mastertemplate.breadcrumbStart}|{$mastertemplate.breadcrumbEnd}
+
+        1 = TMENU
+        1 {
+            NO = 1
+            NO.linkWrap = |&nbsp;&raquo;&nbsp; |*| |&nbsp;&raquo;&nbsp; |*| |
+        }
+    }
+}
+
+

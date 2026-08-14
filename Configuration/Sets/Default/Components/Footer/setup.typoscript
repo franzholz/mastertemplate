@@ -1,0 +1,35 @@
+##
+## @package TYPO3
+## @subpackage mastertemplate
+##
+
+# Define the structure for the footer area
+temp.footer = COA
+temp.footer {
+    # 10. Render a menu based on a specific page directory (ID 10)
+    10 = HMENU
+    10 {
+        special = directory
+        special.value = {$mastertemplate.footerPid}
+
+        1 = TMENU
+        1 {
+            wrap = <ul>| </ul>
+
+            # Normal state configuration
+            NO = 1
+            NO {
+                wrapItemAndSub = <li> | </li>
+            }
+
+            # Active state configuration (copies layout from NO state)
+            ACT < .NO
+            ACT = 1
+            # ACT.ATagParams = class="menu_act_a"
+        }
+    }
+
+    # Debugging output (disabled by default)
+    # 999 = TEXT
+    # 999.value = footer
+}

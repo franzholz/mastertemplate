@@ -1,0 +1,23 @@
+##
+## @package TYPO3
+## @subpackage mastertemplate
+##
+
+temp.left = COA
+temp.left {
+    # Render the submenu at the top
+    10 < temp.submenu
+    10.wrap = <div class="sidemenu">|</div>
+
+    # Fetch content elements assigned to the left column (colPos = 1)
+    20 = CONTENT
+    20 {
+        table = tt_content
+        select {
+            orderBy = sorting
+            where = colPos=1
+        }
+    }
+    20.wrap = <div class="info">|</div>
+}
+

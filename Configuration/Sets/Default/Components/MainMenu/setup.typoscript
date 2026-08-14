@@ -1,0 +1,40 @@
+##
+## @package TYPO3
+## @subpackage mastertemplate
+##
+
+# Define the structure for the main navigation menu
+temp.mainmenu = COA
+temp.mainmenu {
+    # 10. Render the hierarchical menu using a dynamic entry level constant
+    10 = HMENU
+    10 {
+        # wrap = <div class="mainmenu"> | </div>
+        entryLevel = {$mastertemplate.mainmenuEntryLevel}
+
+        1 = TMENU
+        1 {
+            wrap = <ul>| </ul>
+            # Normal state configuration
+            NO = 1
+            NO {
+                wrapItemAndSub = <li> | </li>
+            }
+
+            # Active state configuration (copies layout from NO state)
+            ACT < .NO
+            ACT = 1
+            ACT.ATagParams = class="menu_act_a"
+        }
+
+        # Submenu levels configuration (disabled by default)
+        # 2 < .1
+        # 3 < .1
+        # 4 < .1
+        # 5 < .1
+    }
+
+    # Debugging output (disabled by default)
+    # 999 = TEXT
+    # 999.value = mainmenu
+}

@@ -26,7 +26,8 @@ Manager.
 |img-4|
 
 2.) After the installation of mastertemplate you must make sure that
-the extension “Fluid Styled Content” (extension key: fluid_styled_content) has been installed.
+the extension “Fluid Styled Content” (extension key: fluid_styled_content) or an alternative
+extension for the rendering of content elements has been installed.
 
 |img-5|
 

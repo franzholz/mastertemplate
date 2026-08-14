@@ -1,0 +1,43 @@
+# Define categories to group your settings in the backend
+categories:
+  mastertemplate_paths:
+    label: Mastertemplate Paths
+  mastertemplate_navigation:
+    label: Mastertemplate Navigation
+
+# Define the technical settings using exact TYPO3 v13 data types
+settings:
+  mastertemplate.path:
+    category: mastertemplate_paths
+    type: string
+    label: Global Extension Path
+    description: The base path to the mastertemplate extension resources.
+    default: 'EXT:mastertemplate'
+
+  mastertemplate.footerPid:
+    category: mastertemplate_navigation
+    type: int
+    label: Footer Page ID
+    description: The UID of the page containing the shortcut/directory links for the footer menu.
+    default: 10
+
+  mastertemplate.mainmenuEntryLevel:
+    category: mastertemplate_navigation
+    type: int
+    label: Main Menu Entry Level
+    description: The root level where the primary navigation starts rendering (0 for root page).
+    default: 0
+
+  mastertemplate.submenuEntryLevel:
+    category: mastertemplate_navigation
+    type: int
+    label: Sub Menu Entry Level
+    description: The level where the secondary sidebar navigation starts rendering (typically 1).
+    default: 1
+
+  mastertemplate.breadcrumbStart:
+    category: mastertemplate_navigation
+    type: int
+    label: Breadcrumb Start Level
+    description: The starting rootline level for the breadcrumb navigation trail.
+    default: 1

@@ -17,12 +17,12 @@ $EM_CONF[$_EXTKEY] = [
     'uploadfolder' => 0,
     'clearCacheOnLoad' => 0,
     'author_company' => 'jambage.com',
-    'version' => '0.6.3',
+    'version' => '1.0.0',
     'constraints' => [
         'depends' => [
-            'typo3' => '12.4.0-14.3.99',
-            'modern_template_building' => '1.1.1-1.3.99',
-            'patchlayout' => '0.2.0-0.4.99',
+            'typo3' => '13.4.0-14.3.99',
+            'modern_template_building' => '1.0.1-1.5s.99',
+            'patchlayout' => '0.3.0-0.5.99',
         ],
         'conflicts' => [
         ],

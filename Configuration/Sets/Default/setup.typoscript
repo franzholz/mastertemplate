@@ -1,0 +1,70 @@
+##
+## @package TYPO3
+## @subpackage mastertemplate
+##
+
+# 1. First, define all standalone components and menus
+@import 'Components/Breadcrumb/setup.typoscript'
+@import 'Components/Footer/setup.typoscript'
+@import 'Components/Logo/setup.typoscript'
+@import 'Components/MainMenu/setup.typoscript'
+@import 'Components/SubMenu/setup.typoscript'
+
+# 2. Then, load layout columns that copy the menus above
+@import 'Components/LeftColumn/setup.typoscript'
+@import 'Components/RightColumn/setup.typoscript'
+
+# 3. Header definitions
+@import 'Define/Header/setup.typoscript'
+
+# 4. Content element adaptions
+@import 'Adaptions/TtContent/setup.typoscript'
+
+# 5. Column and grid setups
+@import 'Columns/2_3/setup.typoscript'
+
+
+
+page = PAGE
+
+page {
+    includeCSS {
+        # Overlay with a flexible path via the global constant
+        default = {$mastertemplate.path}/Resources/Public/Css/default.css
+        submenu = {$mastertemplate.path}/Resources/Public/Css/submenu.css
+        mainmenu = {$mastertemplate.path}/Resources/Public/Css/mainmenu.css
+    }
+
+    10 = TEMPLATE
+    10 {
+        template = FILE
+        template.file = {$mastertemplate.path}/Resources/Private/Templates/mastertemplate.html
+
+        workOnSubpart = DOCUMENT
+        marks {
+          LOGO       < temp.logo
+          MAINMENU   < temp.mainmenu
+          BREADCRUMB < temp.breadcrumb
+          LEFT       < temp.left
+
+          # Standard main content column rendering
+          CONTENT    = CONTENT
+          CONTENT {
+              table = tt_content
+              select {
+                    orderBy = sorting
+                    where = colPos=0
+                    # languageField = sys_language_uid
+                }
+          }
+
+          RIGHT      < temp.right
+          FOOTER     < temp.footer
+        }
+     }
+
+    # Debugging output (disabled by default)
+    #999 = TEXT
+    #999.value = mastertemplate test 999
+}
+

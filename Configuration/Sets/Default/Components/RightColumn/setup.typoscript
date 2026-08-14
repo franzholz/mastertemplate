@@ -1,0 +1,21 @@
+##
+## @package TYPO3
+## @subpackage mastertemplate
+##
+
+temp.right = COA
+temp.right {
+    # 10. Fetch content elements assigned to the right column (colPos = 2)
+    10 = CONTENT
+    10 {
+        table = tt_content
+        select {
+            orderBy = sorting
+            where = colPos=2
+        }
+    }
+
+    # Debugging output (disabled by default)
+    #999 = TEXT
+    #999.value=right
+}

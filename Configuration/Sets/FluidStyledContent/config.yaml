@@ -1,0 +1,12 @@
+name: mastertemplate/fluid-styled-content-adaptions
+label: Mastertemplate - Fluid Styled Content Adaptions
+
+# Mandantory internal package dependencies
+dependencies:
+  - mastertemplate/default
+
+# Load this only if the system extension is actually active in the installation
+optionalDependencies:
+  - typo3/fluid-styled-content
+
+

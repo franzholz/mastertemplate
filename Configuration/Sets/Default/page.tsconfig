@@ -1,0 +1,31 @@
+# 1. Register backend layouts for this set
+mod.web_layout.BackendLayouts {
+    default_layout {
+        title = Mastertemplate - Default 3-Column Layout
+        icon = EXT:mastertemplate/Resources/Public/Icons/default_layout.svg
+        config {
+            backend_layout {
+                colCount = 3
+                rowCount = 1
+                rows {
+                    1 {
+                        columns {
+                            1 {
+                                name = Left Column
+                                colPos = 1
+                            }
+                            2 {
+                                name = Main Content (Default)
+                                colPos = 0
+                            }
+                            3 {
+                                name = Right Column
+                                colPos = 2
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
